@@ -8,10 +8,11 @@ export default defineConfig({
     react(),
     Unfonts({
       custom: {
+        preload: false,
         families: [
           {
             name: 'SF-Pro-Text',
-            src: './src/assets/fonts/san-francisco/*.otf',
+            src: './src/assets/fonts/san-francisco/*.woff2',
           },
         ],
       },

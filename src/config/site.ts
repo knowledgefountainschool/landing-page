@@ -7,7 +7,7 @@ export const siteConfig = {
   headline: 'Nurturing Excellence in Learning and Character.',
   excerpt:
     'At Knowledge Fountain School, we are committed to fostering intellectual growth and instilling values of discipline, teamwork, and integrity in our students. Our serene learning environment and diverse programs ensure that each student thrives.',
-  url: 'https://knowledgefountainschool.com',
+  url: 'https://knowledgefountain.vercel.app',
   cta: 'https://wa.me/+2348033953178?text=Hello,%20I%20am%20interested%20in%20enrolling%20my%20ward%20and%20would%20like%20to%20book%20a%20tour.',
   donate:
     'https://wa.me/+2348033953178?text=Hello,%20I%20would%20like%20to%20make%20a%20donation%20to%20support%20the%20students.%20Please%20provide%20me%20with%20more%20information%20on%20how%20I%20can%20contribute.',

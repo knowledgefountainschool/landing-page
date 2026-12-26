@@ -13,7 +13,7 @@ export const PageLoader = ({ onLoadingComplete }: PageLoaderProps) => {
   const [progress, setProgress] = React.useState(0);
   const [isVisible, setIsVisible] = React.useState(true);
   const progressIntervalRef = React.useRef<NodeJS.Timeout | null>(null);
-  const startTimeRef = React.useRef<number | null>(null);
+  const startTimeRef = React.useRef<number>(Date.now());
 
   const isHTMLImageElement = (element: Element): element is HTMLImageElement =>
     element instanceof HTMLImageElement;
@@ -23,6 +23,7 @@ export const PageLoader = ({ onLoadingComplete }: PageLoaderProps) => {
 
   React.useEffect(() => {
     setProgress(0);
+    startTimeRef.current = Date.now();
 
     const minLoadTime = 3500;
 
@@ -34,16 +35,9 @@ export const PageLoader = ({ onLoadingComplete }: PageLoaderProps) => {
     let loadedResources = 0;
 
     const updateProgress = () => {
-      // Only start counting time once the first resource starts loading
-      if (startTimeRef.current === null && loadedResources > 0) {
-        startTimeRef.current = Date.now();
-      }
-
-      let timeProgress = 0;
-      if (startTimeRef.current !== null) {
-        const elapsedTime = Date.now() - startTimeRef.current;
-        timeProgress = Math.min((elapsedTime / minLoadTime) * 100, 100);
-      }
+      // Time counts from the start, so a slow connection can't leave the screen at 0%
+      const elapsedTime = Date.now() - startTimeRef.current;
+      const timeProgress = Math.min((elapsedTime / minLoadTime) * 100, 100);
 
       const resourceProgress = resources.length
         ? (loadedResources / resources.length) * 100

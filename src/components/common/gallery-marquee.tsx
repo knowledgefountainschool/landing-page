@@ -155,7 +155,7 @@ const GalleryMarquee = ({}: GalleryMarqueeProps) => {
                       className={cn(
                         'h-full w-auto aspect-auto object-contain mx-3 cursor-pointer shadow'
                       )}
-                      fetchPriority='high'
+                      sizes='(min-width: 1024px) 600px, 320px'
                       alt={media.name}
                     />
                   </motion.div>

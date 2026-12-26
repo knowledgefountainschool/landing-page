@@ -15,7 +15,7 @@ const optimizeCloudinaryVideo = (url: string): string => {
   // Insert optimization parameters
   const optimizedUrl =
     url.slice(0, insertPosition) +
-    'q_auto,f_auto,c_scale,w_auto/' +
+    'q_auto,f_auto,c_limit,w_1280/' +
     url.slice(insertPosition);
 
   return optimizedUrl;
@@ -35,25 +35,27 @@ const optimizeCloudinaryAudio = (url: string): string => {
   return optimizedUrl;
 };
 
-const optimizeCloudinaryImage = (url: string): string => {
-  // Find the position after "upload/"
-  const uploadIndex = url.indexOf('upload/');
-  if (uploadIndex === -1) return url;
+// Each picture is asked for at a set width, so a phone never downloads the desktop size.
+const cloudinaryImage = (url: string, width: number): string =>
+  url.replace(
+    /\/image\/upload\/(?=v\d)/,
+    `/image/upload/f_auto,q_auto,c_limit,w_${width}/`
+  );
 
-  const insertPosition = uploadIndex + 7; // "upload/".length = 7
+const optimizeCloudinaryImage = (url: string): string =>
+  cloudinaryImage(url, 1200);
 
-  // Insert optimization parameters
-  const optimizedUrl =
-    url.slice(0, insertPosition) +
-    'q_auto,f_auto,c_scale,w_auto/' +
-    url.slice(insertPosition);
-
-  return optimizedUrl;
-};
+const cloudinarySrcSet = (url: string): string | undefined =>
+  url.includes('/image/upload/')
+    ? [480, 800, 1200, 1800]
+        .map((width) => `${cloudinaryImage(url, width)} ${width}w`)
+        .join(', ')
+    : undefined;
 
 export {
   cn,
   optimizeCloudinaryVideo,
   optimizeCloudinaryAudio,
   optimizeCloudinaryImage,
+  cloudinarySrcSet,
 };

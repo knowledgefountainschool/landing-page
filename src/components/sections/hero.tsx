@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Section from '@/components/common/section';
 import { siteConfig, siteName } from '@/config/site';
-import { cn, optimizeCloudinaryImage } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 import { buttonVariants } from '@/components/common/button';
 import { ChevronRight, Play } from 'lucide-react';
@@ -18,7 +18,6 @@ const HeroSection = ({}: HeroSectionProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout>();
-  const optimizedImage = optimizeCloudinaryImage(media.class8.image);
 
   const handleTheaterMode = () => {
     setIsModalOpen(true);
@@ -44,7 +43,7 @@ const HeroSection = ({}: HeroSectionProps) => {
     <Section id='hero' className='py-5'>
       <div className='min-h-[94.5svh] relative'>
         <ImageComponent
-          src={optimizedImage}
+          src={media.class8.image}
           alt='cOmbination'
           className={cn(
             ' absolute inset-0 z-[2] rounded-3xl object-cover h-full w-full transition-opacity duration-300'
